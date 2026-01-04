@@ -1,0 +1,49 @@
+{% extends 'simulator/base.html' %}
+{% load static %}
+
+{% block content %}
+<h2>My Responses</h2>
+
+<!-- 🔍 Dropdown to filter by severity -->
+<label for="severity-filter">Filter by Severity:</label>
+<select id="severity-filter" name="severity" class="btn" style="margin: 10px 0;">
+    <option value="">-- All --</option>
+    <option value="Low">Low</option>
+    <option value="Medium">Medium</option>
+    <option value="High">High</option>
+    <option value="Critical">Critical</option>
+</select>
+
+<!-- 🔁 Section that will be replaced by AJAX -->
+<div id="response-container">
+    {% include 'simulator/partials/response_list.html' with responses=responses %}
+</div>
+
+<!--  Clear responses form -->
+<form method="post" action="{% url 'clear_my_responses' %}">
+    {% csrf_token %}
+    <button type="submit" class="btn" style="background-color: crimson;">Clear My Responses</button>
+</form>
+
+<a href="{% url 'home' %}" class="btn">← Back to Home</a>
+
+
+<script>
+document.getElementById('severity-filter').addEventListener('change', function () {
+    const selected = this.value;
+
+    fetch(`/ajax/filter-responses/?severity=${selected}`, {
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest'
+        }
+    })
+    .then(response => response.text())
+    .then(html => {
+        document.getElementById('response-container').innerHTML = html;
+    })
+    .catch(error => {
+        console.error('AJAX error:', error);
+    });
+});
+</script>
+{% endblock %}

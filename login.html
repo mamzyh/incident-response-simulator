@@ -1,0 +1,13 @@
+{% extends 'simulator/base.html' %} 
+
+{% block content %}
+<h2>Login</h2> <!-- Page heading -->
+
+<form method="post"> <!-- Form submits to the same page -->
+    {% csrf_token %} <!-- CSRF protection token -->
+    {{ form.as_p }} <!-- Render the login form fields wrapped in <p> tags -->
+    <button type="submit" class="btn">Login</button> <!-- Submit button -->
+</form>
+{% endblock %}
+
+<!--- username : mamzy // password: Mohammad.1-->

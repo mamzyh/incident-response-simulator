@@ -1,0 +1,40 @@
+{% load static %} <!-- Loads static files (like CSS) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>{% block title %}Incident Response Simulator{% endblock %}</title> <!-- Page title with optional override -->
+    <link rel="stylesheet" href="{% static 'simulator/style.css' %}"> <!-- Link to custom stylesheet -->
+</head>
+<body>
+    <div class="nav"> <!-- Navigation bar at the top -->
+        <a href="{% url 'home' %}"><strong>Home</strong></a> <!-- Link to home page -->
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'incident_list' %}">Incidents</a> <!-- Link to incident list (only if logged in) -->
+            <a href="{% url 'my_responses' %}">My Responses</a> <!-- Link to user's responses -->
+            
+            <form method="POST" action="{% url 'logout' %}" style="display:inline;"> <!-- Logout form with POST -->
+                {% csrf_token %} <!-- CSRF protection token -->
+                <button type="submit" class="link">Logout</button> <!-- Logout button styled as link -->
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a> <!-- Show login if user not logged in -->
+        {% endif %}
+
+        <a href="/admin/">Admin</a> <!-- Link to Django admin panel -->
+    </div>
+
+    <div class="container"> <!-- Main content container -->
+        {% if messages %}
+            <div class="messages"> <!-- Flash messages block (e.g. login/logout success) -->
+                {% for message in messages %}
+                    <div class="alert {{ message.tags }}">{{ message }}</div> <!-- Display each message with style -->
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock %} <!-- Placeholder for content from child templates -->
+    </div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{% extends "base.html" %} 
+
+{% block title %}Respond to {{ incident.title }}{% endblock %} <!-- Set the page title -->
+
+{% block content %}
+  <h2>Respond to: {{ incident.title }}</h2> <!-- Page heading with incident title -->
+
+  <form method="post"> <!-- Form to submit a response -->
+    {% csrf_token %} <!-- CSRF token for security -->
+    {{ form.as_p }} <!-- Render form fields using paragraphs -->
+    <button type="submit" class="btn">Submit</button> 
+  </form>
+{% endblock %}

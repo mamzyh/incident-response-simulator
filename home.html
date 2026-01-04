@@ -1,0 +1,14 @@
+{% extends 'simulator/base.html' %} 
+
+{% block content %}
+<div class="home-content">
+    <h2>Welcome to the Incident Response Simulator</h2>
+    <p>Simulate and respond to cybersecurity incidents.</p>
+    
+    {% if user.is_authenticated %}
+        <a href="{% url 'incident_list' %}" class="btn">Go to Simulator</a> <!-- If logged in, show link to simulator -->
+    {% else %}
+        <a href="{% url 'login' %}" class="btn">Login to Continue</a> <!-- If not logged in, prompt to login -->
+    {% endif %}
+</div>
+{% endblock %}

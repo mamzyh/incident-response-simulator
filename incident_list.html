@@ -1,0 +1,19 @@
+{% extends 'simulator/base.html' %} 
+
+{% block content %}
+<h2 style="text-align:center;">Active Incidents</h2> <!-- Page heading -->
+
+{% for incident in incidents %}
+    <div class="card"> <!-- Card for each incident -->
+        <div class="incident-title">
+            <strong>{{ incident.title }} ({{ incident.severity }})</strong> <!-- Incident title and severity -->
+        </div>
+        <div class="muted">Reported: {{ incident.timestamp }}</div> <!-- Timestamp -->
+        <a href="{% url 'incident_detail' incident.id %}" class="btn">View & Respond</a> <!-- Button to go to detail page -->
+    </div>
+{% empty %}
+    <p>No incidents currently available.</p> <!-- Message if no incidents exist -->
+{% endfor %}
+
+<a href="{% url 'home' %}" class="btn">← Back to Home</a> <!-- Link to go back to home page -->
+{% endblock %}

@@ -1,0 +1,12 @@
+<!-- Loop through each response submitted by the user -->
+{% for response in responses %}
+    <div class="card">
+        <p><strong>Incident:</strong> {{ response.incident.title }}</p>  <!-- Display incident title -->
+        <p><strong>Severity:</strong> {{ response.incident.severity }}</p>  <!-- Display severity level -->
+        <p><strong>Action Taken:</strong> {{ response.action_taken }}</p>  <!-- Show the response action -->
+        <p><strong>Notes:</strong> {{ response.notes }}</p>  <!-- Show optional notes -->
+        <p class="muted">Responded: {{ response.responded_at }}</p>  <!-- Timestamp of the response -->
+    </div>
+{% empty %}
+    <p>No responses found.</p>  <!-- Message if there are no responses -->
+{% endfor %}

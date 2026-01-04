@@ -1,0 +1,31 @@
+{% extends 'simulator/base.html' %} 
+{% block content %}
+<div class="card">
+    <h2>{{ incident.title }} <span style="font-weight: normal;">({{ incident.severity }})</span></h2> <!-- Incident title and severity -->
+    <p>{{ incident.description }}</p> <!-- Incident description -->
+    <p class="muted">Reported at: {{ incident.timestamp }}</p> <!-- Timestamp info -->
+</div>
+
+<div class="card">
+    <h3>Respond to Incident</h3> <!-- Form heading -->
+
+    <form method="POST"> <!-- Form to submit a response -->
+        {% csrf_token %} <!-- CSRF protection -->
+        {{ form.as_p }} <!-- Render form fields -->
+        <button type="submit" class="btn">Submit Response</button> <!-- Submit button -->
+    </form>
+</div>
+
+<a href="{% url 'incident_list' %}" class="btn">← Back to Incidents</a> <!-- Link to return to incident list -->
+
+<hr>
+
+<!--  Debug section to display available response choices -->
+<h4 style="margin-top: 40px;">Available Response Actions (debug):</h4>
+<ul>
+    {% for value, label in form.fields.action_taken.choices %}
+        <li>{{ value }} — {{ label }}</li> <!-- Show each available response option -->
+    {% endfor %}
+</ul>
+
+{% endblock %}
